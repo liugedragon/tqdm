@@ -430,6 +430,9 @@ class tqdm(Comparable):
         out  : str
             Formatted number.
         """
+        # Some numbers (e.g. Fraction before Python 3.12) only support an empty format spec.
+        if type(n).__format__ is object.__format__ and isinstance(n, Number):
+            return str(n)
         f = f'{n:.3g}'.replace('e+0', 'e+').replace('e-0', 'e-')
         n = str(n)
         return f if len(f) < len(n) else n

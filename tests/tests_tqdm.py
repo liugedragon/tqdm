@@ -2,6 +2,7 @@ import csv
 import os
 import re
 import sys
+from fractions import Fraction
 from importlib import import_module
 from io import BytesIO, IOBase
 
@@ -1304,10 +1305,10 @@ def test_deprecation_exception(tmp_file):
 
 
 def test_postfix(caperr):
-    postfix = {'float': 0.321034, 'gen': 543, 'str': 'h', 'lst': [2]}
+    postfix = {'float': 0.321034, 'gen': 543, 'str': 'h', 'lst': [2], 'ratio': Fraction(1, 3)}
     postfix_order = (('w', 'w'), ('a', 0))  # no need for OrderedDict
-    expected = ['float=0.321', 'gen=543', 'lst=[2]', 'str=h']
-    expected_order = ['w=w', 'a=0', 'float=0.321', 'gen=543', 'lst=[2]', 'str=h']
+    expected = ['float=0.321', 'gen=543', 'lst=[2]', 'ratio=1/3', 'str=h']
+    expected_order = ['w=w', 'a=0', *expected]
 
     # Test postfix set at init
     with tqdm(total=10, desc='pos0 bar', bar_format='{r_bar}', postfix=postfix) as t1:
